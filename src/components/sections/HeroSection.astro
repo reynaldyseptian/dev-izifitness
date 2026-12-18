@@ -1,0 +1,120 @@
+---
+import Section from '../atoms/Section.astro';
+import Badge from '../atoms/Badge.astro';
+import Eyebrow from '../atoms/Eyebrow.astro';
+import Heading from '../atoms/Heading.astro';
+import Text from '../atoms/Text.astro';
+import Button from '../atoms/Button.astro';
+import StatusDot from '../atoms/StatusDot.astro';
+import Card from '../molecules/Card.astro';
+import CtaGroup from '../molecules/CtaGroup.astro';
+
+interface Props {
+  kicker?: string;
+  title: string;
+  highlightWord?: string;
+  subtitle?: string;
+  layout?: 'split-right' | 'split-left' | 'centered' | 'minimal';
+  badgeText?: string;
+  primaryCtaText?: string;
+  primaryCtaLink?: string;
+  secondaryCtaText?: string;
+  secondaryCtaLink?: string;
+  featuredMetricNumber?: string;
+  featuredMetricLabel?: string;
+}
+
+const {
+  kicker = 'Digital Product Studio',
+  title = 'Crafting resilient digital platforms for ambitious teams',
+  highlightWord,
+  subtitle = 'We engineer high-performance websites, custom web apps, and design systems with relentless focus on speed, clarity, and craftsmanship.',
+  layout = 'split-right',
+  badgeText,
+  primaryCtaText = 'Start a Conversation',
+  primaryCtaLink = '#contact',
+  secondaryCtaText = 'View Our Work',
+  secondaryCtaLink = '#work',
+  featuredMetricNumber = '99.8%',
+  featuredMetricLabel = 'Client retention & delivery accuracy',
+} = Astro.props;
+---
+
+<Section spacing="xl" class="relative overflow-hidden">
+  {layout === 'centered' && (
+    <div class="max-w-3xl mx-auto text-center">
+      {badgeText && <Badge variant="status" class="mb-6">{badgeText}</Badge>}
+      {kicker && <Eyebrow class="mb-3">{kicker}</Eyebrow>}
+      <Heading as="h1" size="display" class="mb-6">
+        {title}
+        {highlightWord && <span class="block text-brand-600 mt-1">{highlightWord}</span>}
+      </Heading>
+      {subtitle && <Text size="lead" class="sm:text-xl mb-10 max-w-2xl mx-auto">{subtitle}</Text>}
+      <CtaGroup
+        align="center"
+        primaryText={primaryCtaText}
+        primaryHref={primaryCtaLink}
+        secondaryText={secondaryCtaText}
+        secondaryHref={secondaryCtaLink}
+      />
+    </div>
+  )}
+
+  {layout === 'minimal' && (
+    <div class="max-w-4xl">
+      {kicker && <Eyebrow class="mb-4">{kicker}</Eyebrow>}
+      <Heading as="h1" size="2xl" class="mb-6">{title}</Heading>
+      {subtitle && <Text size="lead" class="max-w-2xl mb-8">{subtitle}</Text>}
+      {primaryCtaText && (
+        <Button href={primaryCtaLink} variant="link">{primaryCtaText} &rarr;</Button>
+      )}
+    </div>
+  )}
+
+  {(layout === 'split-right' || layout === 'split-left') && (
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <div class:list={['lg:col-span-7', layout === 'split-left' && 'lg:order-2']}>
+        {badgeText && <Badge variant="status" class="mb-6">{badgeText}</Badge>}
+        {kicker && <Eyebrow class="mb-3">{kicker}</Eyebrow>}
+        <Heading as="h1" size="display" class="mb-6">
+          {title}
+          {highlightWord && <span class="block text-brand-600 mt-1">{highlightWord}</span>}
+        </Heading>
+        {subtitle && <Text size="lead" class="sm:text-xl mb-8 max-w-xl">{subtitle}</Text>}
+        <CtaGroup
+          primaryText={primaryCtaText}
+          primaryHref={primaryCtaLink}
+          secondaryText={secondaryCtaText}
+          secondaryHref={secondaryCtaLink}
+        />
+      </div>
+
+      <div class:list={['lg:col-span-5', layout === 'split-left' && 'lg:order-1']}>
+        <Card variant="inverse" padding="lg" radius="2xl" class="relative">
+          <div class="flex items-center justify-between pb-6 border-b border-neutral-800">
+            <span class="text-xs font-mono uppercase tracking-wider text-neutral-400">Project Engine</span>
+            <StatusDot ring class="w-2.5 h-2.5" />
+          </div>
+          <div class="my-8">
+            <p class="text-4xl sm:text-5xl font-black tracking-tight text-white">{featuredMetricNumber}</p>
+            <p class="text-sm font-medium text-neutral-300 mt-2">{featuredMetricLabel}</p>
+          </div>
+          <dl class="pt-6 border-t border-neutral-800/80 space-y-3 text-xs font-mono">
+            <div class="flex items-center justify-between">
+              <dt class="text-neutral-400">Architecture</dt>
+              <dd class="text-neutral-200 font-semibold">Astro + Keystatic</dd>
+            </div>
+            <div class="flex items-center justify-between">
+              <dt class="text-neutral-400">AI Layer</dt>
+              <dd class="text-success-400 font-semibold">Gemini 2.5 Active</dd>
+            </div>
+            <div class="flex items-center justify-between">
+              <dt class="text-neutral-400">Deployment</dt>
+              <dd class="text-neutral-200 font-semibold">Edge / Node / Static</dd>
+            </div>
+          </dl>
+        </Card>
+      </div>
+    </div>
+  )}
+</Section>
